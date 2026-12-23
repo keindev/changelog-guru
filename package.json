@@ -17,8 +17,8 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
-    "./lib/utils/*": "./lib/utils/*.js",
-    "./lib/core/*": "./lib/core/*.js"
+    "./dist/utils/*": "./dist/utils/*.js",
+    "./dist/core/*": "./dist/core/*.js"
   },
   "bin": {
     "changelog": "bin/changelog.js",
@@ -29,7 +29,8 @@
     "url": "git+https://github.com/keindev/changelog-guru.git"
   },
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">= 26.13.1",
+    "npm": ">= 11.0.0"
   },
   "scripts": {
     "build": "run-s build:*",
@@ -60,6 +61,7 @@
     "@tagproject/shared-config-pkg": "^0.9.11",
     "@types/findup-sync": "^4.0.5",
     "@types/semver": "^7.8.0",
+    "@types/yargs": "^17.0.35",
     "ts-node": "^10.9.2",
     "vitest": "^5.1.2"
   }

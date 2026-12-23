@@ -2,17 +2,20 @@ import { promises as fs } from 'fs';
 import { Package } from 'package-json-helper';
 import { Dependencies, Restriction } from 'package-json-helper/types/package';
 import path from 'path';
-import TaskTree from 'tasktree-cli';
+import { TaskTree } from 'tasktree-cli';
 
 import md from '../utils/markdown.js';
 import { findSame } from '../utils/text.js';
-import { Config, GitServiceProvider } from './Config.js';
-import Commit, { ICommit } from './entities/Commit.js';
+import type { Config } from './Config.js';
+import { GitServiceProvider } from './Config.js';
+import type { ICommit } from './entities/Commit.js';
+import Commit from './entities/Commit.js';
 import Message from './entities/Message.js';
-import Section, { ISection } from './entities/Section.js';
+import type { ISection } from './entities/Section.js';
+import Section from './entities/Section.js';
 import GitHubProvider from './providers/GitHubProvider.js';
 import GitLabProvider from './providers/GitLabProvider.js';
-import { IGitProvider } from './providers/GitProvider.js';
+import type { IGitProvider } from './providers/GitProvider.js';
 import State from './State.js';
 
 export default class Builder {
@@ -121,8 +124,7 @@ export default class Builder {
           ]
             .filter(Boolean)
             .join(' ')
-        )
-      ),
+        )),
       '',
     ];
   }

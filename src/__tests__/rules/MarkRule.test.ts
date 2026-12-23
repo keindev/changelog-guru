@@ -1,4 +1,4 @@
-import { Task } from 'tasktree-cli/lib/Task';
+import { Task } from 'tasktree-cli';
 
 import { Config } from '../../core/Config.js';
 import Author from '../../core/entities/Author.js';

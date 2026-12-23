@@ -1,4 +1,5 @@
-import { BaseRule, IRule, IRuleConfig, IRuleParseOptions } from './BaseRule.js';
+import type { IRule, IRuleConfig, IRuleParseOptions } from './BaseRule.js';
+import { BaseRule } from './BaseRule.js';
 
 export interface IHighlightRuleConfig extends IRuleConfig {
   camelCase: boolean;

@@ -1,9 +1,6 @@
-// @see https://github.com/facebook/jest/issues/9430
-import { default as GQLCommit } from 'gh-gql/lib/queries/Commit';
-import { default as GQLFile } from 'gh-gql/lib/queries/File';
-
-// eslint-disable-next-line node/no-extraneous-import
-import { jest } from '@jest/globals';
+import GQLCommit from 'gh-gql/dist/queries/Commit';
+import GQLFile from 'gh-gql/dist/queries/File';
+import { vi } from 'vitest';
 
 import Author from '../../core/entities/Author.js';
 import Commit from '../../core/entities/Commit.js';
@@ -42,10 +39,10 @@ describe('GitHubProvider', () => {
   const provider = new GitHubProvider('https://github.com/keindev/changelog-guru');
 
   beforeAll(() => {
-    jest.spyOn(GQLCommit.prototype, 'getLastCommit').mockImplementation(() => Promise.resolve(lastCommitData));
-    jest.spyOn(GQLCommit.prototype, 'getList').mockImplementation(() => Promise.resolve([commitData]));
-    jest.spyOn(GQLFile.prototype, 'getId').mockImplementation(() => Promise.resolve(fileId));
-    jest.spyOn(GQLFile.prototype, 'getContent').mockImplementation(() => Promise.resolve(JSON.stringify(fileData)));
+    vi.spyOn(GQLCommit.prototype, 'getLastCommit').mockImplementation(() => Promise.resolve(lastCommitData));
+    vi.spyOn(GQLCommit.prototype, 'getList').mockImplementation(() => Promise.resolve([commitData]));
+    vi.spyOn(GQLFile.prototype, 'getId').mockImplementation(() => Promise.resolve(fileId));
+    vi.spyOn(GQLFile.prototype, 'getContent').mockImplementation(() => Promise.resolve(JSON.stringify(fileData)));
   });
 
   it('Get last change date', async () => {

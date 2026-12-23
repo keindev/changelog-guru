@@ -1,8 +1,8 @@
 import { ChangeType, Dependencies } from 'package-json-helper/types/package';
-import { Task } from 'tasktree-cli/lib/Task';
+import { Task } from 'tasktree-cli';
 
 import { Config } from '../../core/Config.js';
-import { ISection } from '../../core/entities/Section.js';
+import type { ISection } from '../../core/entities/Section.js';
 import PackageStatisticRenderRule from '../../core/rules/PackageStatisticRenderRule.js';
 import State from '../../core/State.js';
 
@@ -35,8 +35,7 @@ describe('Package statistic rule', () => {
     const section = context.findSection('Important Changes');
     const render = (items: ISection[]): string[][][] =>
       items.map(item =>
-        [item.messages.map(message => [item.name, message.level, message.text]), ...render(item.sections)].flat()
-      );
+        [item.messages.map(message => [item.name, message.level, message.text]), ...render(item.sections)].flat());
 
     expect(section).toBeDefined();
     expect(render(section?.sections ?? [])).toMatchObject([

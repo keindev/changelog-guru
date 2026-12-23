@@ -1,12 +1,12 @@
 import findupSync from 'findup-sync';
 import fs from 'fs';
-import { Package } from 'package-json-helper';
+import type { Package } from 'package-json-helper';
 import path from 'path';
-import TaskTree from 'tasktree-cli';
+import { TaskTree } from 'tasktree-cli';
 import { getUserAgent } from 'universal-user-agent';
 
-import { GitServiceProvider } from '../Config.js';
-import { ICommit } from '../entities/Commit.js';
+import type { GitServiceProvider } from '../Config.js';
+import type { ICommit } from '../entities/Commit.js';
 
 export enum Branch {
   Main = 'main',

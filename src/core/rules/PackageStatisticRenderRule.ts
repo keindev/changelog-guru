@@ -1,12 +1,14 @@
-import { ChangeType, Dependencies, IChange, Restriction } from 'package-json-helper/types/package';
-import TaskTree from 'tasktree-cli';
-import { Task } from 'tasktree-cli/lib/Task';
+import type { IChange } from 'package-json-helper/types/package';
+import { ChangeType, Dependencies, Restriction } from 'package-json-helper/types/package';
+import { TaskTree, type Task } from 'tasktree-cli';
 
 import md from '../../utils/markdown.js';
 import { ChangeLevel } from '../entities/Entity.js';
 import Message from '../entities/Message.js';
-import Section, { ISection, SectionOrder, SectionPosition } from '../entities/Section.js';
-import { BaseRule, IRule, IRuleConfig, IRuleModifyOptions } from './BaseRule.js';
+import type { ISection } from '../entities/Section.js';
+import Section, { SectionOrder, SectionPosition } from '../entities/Section.js';
+import type { IRule, IRuleConfig, IRuleModifyOptions } from './BaseRule.js';
+import { BaseRule } from './BaseRule.js';
 
 export enum TemplateLiteral {
   Name = '%name%',
@@ -122,8 +124,7 @@ export default class PackageStatisticRenderRule extends BaseRule<IPackageStatist
 
               return substring;
             })
-          )
-        );
+          ));
 
       return [acc, ...items].join('\n');
     }, '');

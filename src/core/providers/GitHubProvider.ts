@@ -1,11 +1,14 @@
 import Provider from 'gh-gql';
 import { Package } from 'package-json-helper';
-import TaskTree from 'tasktree-cli';
+import { TaskTree } from 'tasktree-cli';
 
 import { GitServiceProvider } from '../Config.js';
-import Author, { IAuthor } from '../entities/Author.js';
-import Commit, { ICommit } from '../entities/Commit.js';
-import GitProvider, { IGitProviderOptions } from './GitProvider.js';
+import type { IAuthor } from '../entities/Author.js';
+import Author from '../entities/Author.js';
+import type { ICommit } from '../entities/Commit.js';
+import Commit from '../entities/Commit.js';
+import type { IGitProviderOptions } from './GitProvider.js';
+import GitProvider from './GitProvider.js';
 
 export default class GitHubProvider extends GitProvider {
   readonly #authors = new Map<string, Author>();

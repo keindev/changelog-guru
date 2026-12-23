@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Builder build 1`] = `
+exports[`Builder > build 1`] = `
 [
   [
     "CHANGELOG.md",

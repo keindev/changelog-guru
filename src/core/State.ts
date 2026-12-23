@@ -1,13 +1,17 @@
-import { Dependencies, IChange, Restriction } from 'package-json-helper/types/package';
-import TaskTree from 'tasktree-cli';
+import type { IChange } from 'package-json-helper/types/package';
+import { Dependencies, Restriction } from 'package-json-helper/types/package';
+import { TaskTree } from 'tasktree-cli';
 
 import { findSame, isSame, unify } from '../utils/text.js';
 import { Exclusion } from './Config.js';
-import Author, { IAuthor } from './entities/Author.js';
-import Commit, { ICommit } from './entities/Commit.js';
+import type { IAuthor } from './entities/Author.js';
+import Author from './entities/Author.js';
+import type { ICommit } from './entities/Commit.js';
+import Commit from './entities/Commit.js';
 import { ChangeLevel } from './entities/Entity.js';
-import Section, { ISection, ISectionOptions, SectionOrder, SectionPosition } from './entities/Section.js';
-import { IRule, IRuleContext } from './rules/BaseRule.js';
+import type { ISection, ISectionOptions } from './entities/Section.js';
+import Section, { SectionOrder, SectionPosition } from './entities/Section.js';
+import type { IRule, IRuleContext } from './rules/BaseRule.js';
 
 export default class State implements IRuleContext {
   readonly currentLicense: string;

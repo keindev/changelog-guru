@@ -1,8 +1,10 @@
-import TaskTree from 'tasktree-cli';
+import { TaskTree } from 'tasktree-cli';
 
 import { findSame, unify } from '../../utils/text.js';
-import { ISection, SectionPosition } from '../entities/Section.js';
-import { BaseRule, IRule, IRuleConfig, IRuleLintOptions, IRuleParseOptions, IRulePrepareOptions } from './BaseRule.js';
+import type { ISection } from '../entities/Section.js';
+import { SectionPosition } from '../entities/Section.js';
+import type { IRule, IRuleConfig, IRuleLintOptions, IRuleParseOptions, IRulePrepareOptions } from './BaseRule.js';
+import { BaseRule } from './BaseRule.js';
 
 export interface ISectionGroupRuleConfig extends IRuleConfig {
   [key: string]: {

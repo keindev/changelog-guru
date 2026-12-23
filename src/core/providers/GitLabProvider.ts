@@ -1,8 +1,9 @@
-import { Package } from 'package-json-helper';
+import type { Package } from 'package-json-helper';
 
 import { GitServiceProvider } from '../Config.js';
-import { ICommit } from '../entities/Commit.js';
-import GitProvider, { IGitProviderOptions } from './GitProvider.js';
+import type { ICommit } from '../entities/Commit.js';
+import type { IGitProviderOptions } from './GitProvider.js';
+import GitProvider from './GitProvider.js';
 
 export default class GitLabProvider extends GitProvider {
   constructor(url: string, branch?: IGitProviderOptions['branch']) {

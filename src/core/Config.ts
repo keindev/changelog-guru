@@ -1,12 +1,13 @@
 import { cosmiconfig } from 'cosmiconfig';
 import deepmerge from 'deepmerge';
 import path from 'path';
-import TaskTree from 'tasktree-cli';
+import { TaskTree } from 'tasktree-cli';
 import { fileURLToPath } from 'url';
 
 import { arrayMerge } from '../utils/merge.js';
 import { ChangeLevel } from './entities/Entity.js';
-import { BaseRule, IRule, IRuleConfig, Rule } from './rules/BaseRule.js';
+import type { BaseRule, IRule, IRuleConfig } from './rules/BaseRule.js';
+import { Rule } from './rules/BaseRule.js';
 import HighlightRule from './rules/HighlightRule.js';
 import MarkRule from './rules/MarkRule.js';
 import PackageStatisticRenderRule from './rules/PackageStatisticRenderRule.js';
@@ -93,7 +94,7 @@ export class Config {
     return !!this.#options.bump;
   }
 
-  // eslint-disable-next-line max-lines-per-function
+
   async init(): Promise<void> {
     if (!this.#isInitialized) {
       const dirname = path.dirname(fileURLToPath(import.meta.url));

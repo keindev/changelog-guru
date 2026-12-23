@@ -1,6 +1,9 @@
-import Commit, { ICommit } from './Commit.js';
-import Entity, { Compare, IEntity, Priority } from './Entity.js';
-import Message, { IMessage } from './Message.js';
+import type { ICommit } from './Commit.js';
+import Commit from './Commit.js';
+import type { IEntity, Priority } from './Entity.js';
+import Entity, { Compare } from './Entity.js';
+import type { IMessage } from './Message.js';
+import Message from './Message.js';
 
 export enum SectionPosition {
   None = 0,
