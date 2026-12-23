@@ -1,4 +1,1 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-
 node --loader ts-node/esm src/cli/bin.ts lint --message $1
