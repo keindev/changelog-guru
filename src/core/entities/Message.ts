@@ -1,4 +1,5 @@
-import Entity, { ChangeLevel, IEntity } from './Entity.js';
+import type { IEntity } from './Entity.js';
+import Entity, { ChangeLevel } from './Entity.js';
 
 export interface IMessage extends IEntity {
   readonly text: string;

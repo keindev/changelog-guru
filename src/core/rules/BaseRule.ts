@@ -1,8 +1,8 @@
-import { Dependencies, IChange, Restriction } from 'package-json-helper/types/package';
-import { Task } from 'tasktree-cli/lib/Task';
+import type { Dependencies, IChange, Restriction } from 'package-json-helper/types/package';
+import type { Task } from 'tasktree-cli';
 
-import { ICommit } from '../entities/Commit.js';
-import { ISection, ISectionOptions } from '../entities/Section.js';
+import type { ICommit } from '../entities/Commit.js';
+import type { ISection, ISectionOptions } from '../entities/Section.js';
 
 export enum Rule {
   Highlight = 'highlight',

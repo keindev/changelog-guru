@@ -1,8 +1,9 @@
 import dotenv from 'dotenv';
-import TaskTree from 'tasktree-cli';
+import { TaskTree } from 'tasktree-cli';
 
 import Builder from './core/Builder.js';
-import { Config, GitServiceProvider } from './core/Config.js';
+import type { GitServiceProvider } from './core/Config.js';
+import { Config } from './core/Config.js';
 import { Linter } from './core/Linter.js';
 
 export type IBuildOptions = {

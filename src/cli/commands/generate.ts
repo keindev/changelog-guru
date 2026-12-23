@@ -1,7 +1,8 @@
-import TaskTree from 'tasktree-cli';
-import { Arguments } from 'yargs';
+import { TaskTree } from 'tasktree-cli';
+import type { Arguments } from 'yargs';
 
-import Changelog, { IBuildOptions } from '../../Changelog.js';
+import type { IBuildOptions } from '../../Changelog.js';
+import Changelog from '../../Changelog.js';
 
 const generate = async (options: IBuildOptions): Promise<void> => {
   const tree = TaskTree.tree().start();

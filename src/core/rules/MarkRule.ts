@@ -1,7 +1,9 @@
 import { findSame } from '../../utils/text.js';
 import { CommitChangeType } from '../entities/Commit.js';
-import { ISection, SectionOrder, SectionPosition } from '../entities/Section.js';
-import { BaseRule, IRule, IRuleConfig, IRuleLintOptions, IRuleParseOptions, IRulePrepareOptions } from './BaseRule.js';
+import type { ISection } from '../entities/Section.js';
+import { SectionOrder, SectionPosition } from '../entities/Section.js';
+import type { IRule, IRuleConfig, IRuleLintOptions, IRuleParseOptions, IRulePrepareOptions } from './BaseRule.js';
+import { BaseRule } from './BaseRule.js';
 
 export enum MarkerType {
   // !break - indicates major changes breaking backward compatibility

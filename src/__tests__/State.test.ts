@@ -2,7 +2,8 @@ import { Config, Exclusion } from '../core/Config.js';
 import Author from '../core/entities/Author.js';
 import Commit from '../core/entities/Commit.js';
 import { ChangeLevel } from '../core/entities/Entity.js';
-import { ISection, SectionPosition } from '../core/entities/Section.js';
+import type { ISection } from '../core/entities/Section.js';
+import { SectionPosition } from '../core/entities/Section.js';
 import State from '../core/State.js';
 
 const getCommitBase = ((): ((timestamp?: number) => { hash: string; timestamp: number; url: string }) => {

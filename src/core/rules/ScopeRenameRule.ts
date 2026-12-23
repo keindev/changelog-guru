@@ -1,5 +1,6 @@
 import { findSame, unify } from '../../utils/text.js';
-import { BaseRule, IRule, IRuleConfig, IRuleLintOptions, IRuleParseOptions } from './BaseRule.js';
+import type { IRule, IRuleConfig, IRuleLintOptions, IRuleParseOptions } from './BaseRule.js';
+import { BaseRule } from './BaseRule.js';
 
 const MIN_SCOPE_SHORTNAME_LENGTH = 2;
 

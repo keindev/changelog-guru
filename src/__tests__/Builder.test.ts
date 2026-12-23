@@ -1,18 +1,13 @@
-// @see https://github.com/facebook/jest/issues/9430
 import fs from 'fs';
 import { Package } from 'package-json-helper';
 import path from 'path';
-
-// eslint-disable-next-line node/no-extraneous-import
-import { jest } from '@jest/globals';
+import { vi } from 'vitest';
 
 import Builder from '../core/Builder.js';
 import { Config } from '../core/Config.js';
 import Author from '../core/entities/Author.js';
 import Commit from '../core/entities/Commit.js';
 import GitHubProvider from '../core/providers/GitHubProvider.js';
-
-jest.mock('../core/providers/GitHubProvider.ts');
 
 const pkg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8'));
 const hash = new Array(40).fill(0).join('').slice(0, -1);
@@ -46,17 +41,17 @@ describe('Builder', () => {
         })
     );
 
-    config = new Config() as jest.Mocked<Config>;
+    config = new Config();
 
-    jest.spyOn(GitHubProvider.prototype, 'getLastChangeDate').mockImplementation(() => Promise.resolve(new Date(0)));
-    jest.spyOn(GitHubProvider.prototype, 'getCommits').mockImplementation(() => Promise.resolve([...commits]));
-    jest
+    vi.spyOn(GitHubProvider.prototype, 'getLastChangeDate').mockImplementation(() => Promise.resolve(new Date(0)));
+    vi.spyOn(GitHubProvider.prototype, 'getCommits').mockImplementation(() => Promise.resolve([...commits]));
+    vi
       .spyOn(GitHubProvider.prototype, 'getPreviousPackage')
       .mockImplementation(() => Promise.resolve(new Package(pkg)));
-    jest
+    vi
       .spyOn(GitHubProvider.prototype, 'getCurrentPackage')
       .mockImplementation(() => Promise.resolve(new Package(pkg)));
-    jest.spyOn(fs.promises, 'readFile').mockImplementation(filePath => {
+    vi.spyOn(fs.promises, 'readFile').mockImplementation(filePath => {
       const basename = path.basename(filePath as string);
       let content = '';
 
@@ -69,11 +64,15 @@ describe('Builder', () => {
     });
   });
 
+  afterAll(() => {
+    vi.restoreAllMocks();
+  });
+
   it('build', async () => {
     const builder = new Builder(config);
     const files: [string, string][] = [];
 
-    jest.spyOn(fs.promises, 'writeFile').mockImplementation((name, data) => {
+    vi.spyOn(fs.promises, 'writeFile').mockImplementation((name, data) => {
       files.push([path.relative(process.cwd(), name.toString()), data.toString()]);
 
       return Promise.resolve();

@@ -1,7 +1,8 @@
-import TaskTree from 'tasktree-cli';
-import { Arguments } from 'yargs';
+import { TaskTree } from 'tasktree-cli';
+import type { Arguments } from 'yargs';
 
-import Changelog, { ILintOptions } from '../../Changelog.js';
+import type { ILintOptions } from '../../Changelog.js';
+import Changelog from '../../Changelog.js';
 
 const lint = async (options: ILintOptions): Promise<void> => {
   const tree = TaskTree.tree().start();

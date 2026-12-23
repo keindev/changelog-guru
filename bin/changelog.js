@@ -1,3 +1,3 @@
 #!/usr/bin/env node
 
-import '../lib/cli/bin.js';
+import '../dist/cli/bin.js';

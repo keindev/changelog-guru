@@ -1,4 +1,4 @@
-import { Task } from 'tasktree-cli/lib/Task';
+import { Task } from 'tasktree-cli';
 
 import { Config } from '../core/Config.js';
 import { Linter } from '../core/Linter.js';
